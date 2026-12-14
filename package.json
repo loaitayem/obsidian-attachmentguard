@@ -1,0 +1,14 @@
+{
+  "name": "attachmentguard-vault-cleaner",
+  "version": "1.0.0",
+  "description": "Orphan media, broken embed and duplicate cleaner for Obsidian.",
+  "main": "main.js",
+  "license": "MIT",
+  "private": true,
+  "scripts": {
+    "build": "node scripts/build.mjs",
+    "test": "node --test test/*.test.mjs"
+  },
+  "dependencies": {},
+  "devDependencies": {}
+}

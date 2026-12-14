@@ -1,0 +1,22 @@
+.attachmentguard-line {
+  margin: 0.25em 0;
+  color: var(--text-muted);
+}
+
+.attachmentguard-row {
+  padding: 2px 0;
+  font-size: var(--font-ui-small);
+  overflow-wrap: anywhere;
+}
+
+.attachmentguard-summary {
+  margin: var(--size-4-2) 0;
+  padding: var(--size-4-2);
+  border-radius: var(--radius-m);
+  background: var(--background-secondary);
+}
+
+.attachmentguard-items {
+  max-height: 50vh;
+  overflow-y: auto;
+}

@@ -1,0 +1,9 @@
+{
+  "id": "attachmentguard-vault-cleaner",
+  "name": "AttachmentGuard",
+  "version": "1.0.0",
+  "minAppVersion": "1.5.1",
+  "description": "Find orphan media, broken embeds, exact duplicates and oversized files, then safely quarantine or re-link them with a full undo.",
+  "author": "Fabroq",
+  "isDesktopOnly": false
+}
