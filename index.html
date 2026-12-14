@@ -1,0 +1,104 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self'; img-src 'self' data:; connect-src 'none'; object-src 'none'; base-uri 'none'; form-action 'none'">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="description" content="Audit a simulated Obsidian vault for orphan attachments, broken embeds, case mismatches and duplicates, then preview a safe quarantine plan. Runs entirely in your browser; nothing is uploaded.">
+<title>AttachmentGuard - Obsidian attachment, orphan and broken-embed auditor</title>
+<link rel="icon" href="data:,">
+<link rel="stylesheet" href="./css/styles.css">
+</head>
+<body>
+<header class="site-header">
+  <h1>AttachmentGuard <span class="sub">playground for the Obsidian attachment auditor</span></h1>
+  <p class="privacy" id="privacy-note">Every audit runs in this tab on a <strong>simulated</strong> vault. This page cannot make network requests (<code>connect-src 'none'</code>), has no analytics, fonts or CDNs, and never reads your real vault.</p>
+  <p class="egress"><button class="chip" type="button" id="btn-egress-test">Try to send data out</button> <span id="egress-result" role="status" aria-live="polite">Not tested yet.</span></p>
+</header>
+
+<main>
+  <section aria-labelledby="h-presets">
+    <h2 id="h-presets">1. Pick a vault, then edit anything</h2>
+    <div class="row" id="preset-row"></div>
+    <p class="hint" id="preset-blurb"></p>
+    <div class="editors">
+      <div>
+        <label class="label" for="notes-input">Notes (start each with <code>=== folder/note.md ===</code>)</label>
+        <textarea id="notes-input" spellcheck="false" autocomplete="off" rows="18"></textarea>
+      </div>
+      <div>
+        <label class="label" for="inventory-input">Attachments (<code>path | size | content-id</code>; same size and content-id means identical bytes)</label>
+        <textarea id="inventory-input" spellcheck="false" autocomplete="off" rows="18"></textarea>
+      </div>
+    </div>
+    <ul class="warnings" id="input-warnings" hidden></ul>
+  </section>
+
+  <section aria-labelledby="h-summary">
+    <h2 id="h-summary">2. Audit summary</h2>
+    <p class="verdict" id="verdict" role="status" aria-live="polite"></p>
+    <div class="cards">
+      <div class="card"><span class="num" id="count-orphans">0</span><span class="cap">Orphan files</span></div>
+      <div class="card"><span class="num" id="count-broken">0</span><span class="cap">Broken embeds</span></div>
+      <div class="card"><span class="num" id="count-case">0</span><span class="cap">Case mismatches</span></div>
+      <div class="card"><span class="num" id="count-duplicates">0</span><span class="cap">Duplicate copies</span></div>
+      <div class="card"><span class="num" id="count-reclaim">0</span><span class="cap">MB reclaimable</span></div>
+    </div>
+    <div class="row">
+      <span class="label">Show:</span>
+      <button class="chip" type="button" data-filter="all" aria-pressed="true">All</button>
+      <button class="chip" type="button" data-filter="orphan" aria-pressed="false">Orphans</button>
+      <button class="chip" type="button" data-filter="broken" aria-pressed="false">Broken</button>
+      <button class="chip" type="button" data-filter="case" aria-pressed="false">Case</button>
+      <button class="chip" type="button" data-filter="duplicate" aria-pressed="false">Duplicates</button>
+      <button class="chip" type="button" data-filter="oversized" aria-pressed="false">Oversized</button>
+      <label class="label" for="filter-text">Search</label>
+      <input id="filter-text" type="search" autocomplete="off" spellcheck="false">
+    </div>
+    <table class="findings" id="findings">
+      <thead><tr><th>Type</th><th>Where</th><th>Detail</th><th>Size</th></tr></thead>
+      <tbody id="findings-body"></tbody>
+    </table>
+    <p class="hint" id="findings-empty" hidden></p>
+  </section>
+
+  <section aria-labelledby="h-plan">
+    <h2 id="h-plan">3. Dry-run quarantine and reference-fix preview</h2>
+    <p class="hint">Nothing is deleted or changed. Unused files would move into a time-stamped quarantine folder with an undo manifest, and links would be re-pointed only when the new target provably resolves to exactly one file.</p>
+    <p class="verify" id="plan-verify" role="status"></p>
+    <h3>Files that would move</h3>
+    <ul class="plain" id="plan-moves"></ul>
+    <h3>Exact reference rewrites</h3>
+    <ul class="plain diff" id="plan-diff"></ul>
+    <h3 id="h-kept">Kept for safety</h3>
+    <ul class="plain" id="plan-skipped"></ul>
+    <div class="row">
+      <button class="primary" type="button" id="btn-json">Download report (JSON)</button>
+      <button class="primary" type="button" id="btn-md">Download report (Markdown)</button>
+      <span id="export-status" role="status" aria-live="polite"></span>
+    </div>
+  </section>
+
+  <section aria-labelledby="h-pro">
+    <h2 id="h-pro">Free vs Pro</h2>
+    <table class="compare">
+      <thead><tr><th>In the Obsidian plugin</th><th>Free</th><th>Pro, $19 one-time</th></tr></thead>
+      <tbody>
+        <tr><td>Find orphans, broken embeds, exact duplicates and oversized files</td><td>Yes</td><td>Yes</td></tr>
+        <tr><td>Copy audit summary; restore quarantined files</td><td>Yes</td><td>Yes</td></tr>
+        <tr><td>Quarantine orphans with an undo manifest</td><td>No</td><td>Yes</td></tr>
+        <tr><td>Duplicate cleanup that re-points every link</td><td>No</td><td>Yes</td></tr>
+        <tr><td>Fix broken embeds when exactly one same-name file exists</td><td>No</td><td>Yes</td></tr>
+        <tr><td>Report export (Markdown, CSV, JSON)</td><td>No</td><td>Yes</td></tr>
+      </tbody>
+    </table>
+    <p>The plugin works offline and never deletes a file. This playground shows the same rules on simulated data, and its report downloads let you see the format. The plugin and its install steps are on <a href="https://github.com/loaitayem/obsidian-attachmentguard" rel="noopener noreferrer">GitHub</a>. A Pro checkout link will appear in that README when the listing is ready; there is none on this page.</p>
+  </section>
+</main>
+
+<footer>
+  <p>AttachmentGuard is MIT licensed and was built with AI assistance, then checked with automated tests in Node and in headless Chrome. This page lists no users, installs or reviews because there is nothing to report yet. Findings are static analysis of the notes you give it: review a plan before you apply it to a real vault.</p>
+</footer>
+<script type="module" src="./js/app.js"></script>
+</body>
+</html>
