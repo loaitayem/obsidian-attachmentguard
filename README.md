@@ -49,4 +49,4 @@ npm test
 
 ## License
 
-MIT. See `LICENSE`. Built with AI assistance; tested offline in Node (137 automated tests).
+Free to use, not to resell. See `LICENSE`. Built with AI assistance; tested offline in Node (137 automated tests).

@@ -43,7 +43,7 @@ test('versions.json and package.json agree with the manifest and carry no depend
   assert.equal(fs.existsSync(path.join(ROOT, 'package-lock.json')), false);
 });
 
-test('license file is MIT', () => assert.match(read('LICENSE'), /^MIT License/));
+test('license file is ours', () => assert.match(read('LICENSE'), /^Free to use, not to resell/));
 
 test('no banned DOM or code-execution APIs anywhere in source or the bundle', () => {
   const banned = [bad('inner', 'HTML'), bad('outer', 'HTML'), bad('insertAdjacent', 'HTML'), bad('ev', 'al\\('), bad('new ', 'Function'), bad('child_', 'process'), bad('document\\.', 'write'), bad('\\bv', 'ar '), bad('console', '\\.'), bad('\\.style', '\\.'), bad('set', 'Attribute\\(.style')];
@@ -143,7 +143,7 @@ test('README discloses price, the single network call, offline behaviour and the
   assert.match(md, /quarantine/i);
   assert.match(md, /never delete/i);
   assert.match(md, /Polar/);
-  assert.match(md, /MIT/);
+  assert.match(md, /not to resell/);
 });
 
 test('POLAR-SETUP names the same placeholder constants that the source fails closed on', () => {
