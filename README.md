@@ -30,4 +30,4 @@ node scripts/hygiene.mjs      # prints HYGIENE_CLEAN
 node scripts/bundle-engine.mjs --check   # needs the plugin core next to this folder
 ```
 
-All asset paths are relative, so the site also works under a GitHub Pages project path. MIT licensed.
+All asset paths are relative, so the site also works under a GitHub Pages project path. Free to use, not to resell: see `LICENSE`.
