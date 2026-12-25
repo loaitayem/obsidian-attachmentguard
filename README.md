@@ -50,3 +50,5 @@ npm test
 ## License
 
 Free to use, not to resell. See `LICENSE`. Built with AI assistance; tested offline in Node (137 automated tests).
+
+© 2026 FABROQ LLC. Terms of use: see [LICENSE](LICENSE).
