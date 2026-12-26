@@ -120,7 +120,7 @@ test('build is deterministic: three builds are byte-identical and match the comm
 });
 
 test('project folder stays small and ships no dependency tree', () => {
-  const all = walk(ROOT);
+  const all = walk(ROOT).filter((f) => !path.relative(ROOT, f).startsWith(`.git${path.sep}`)); // a clone's own data is not part of the plugin
   const bytes = all.reduce((n, f) => n + fs.statSync(f).size, 0);
   assert.ok(bytes < 300 * 1024, `${bytes} bytes`);
   assert.equal(all.some((f) => f.includes(`${path.sep}node_modules${path.sep}`)), false);
